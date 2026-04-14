@@ -40,12 +40,14 @@ def get_product(product: str):
 
 
 def calculate(op: str, input1: float, input2: float):
-    match op:
-        case "+": return input1 + input2
-        case "-": return input1 - input2
-        case "*": return input1 * input2
-        case "/": return input1 / input2
-        case "**": return input1 ** input2
+    ops = {
+        "+": lambda a, b: a + b,
+        "-": lambda a, b: a - b,
+        "*": lambda a, b: a * b,
+        "/": lambda a, b: a / b,
+        "**": lambda a, b: a ** b,
+    }
+    return ops[op](input1, input2)
 
 
 TOOL_REGISTRY = {
